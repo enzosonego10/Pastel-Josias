@@ -1,6 +1,6 @@
 # Pastel do Josias
 
-Landing page estática da Pastel do Josias, em Santa Cruz do Rio Pardo — SP.
+Landing page estática da Pastel do Josias, em Santa Cruz do Rio Pardo — SP. A versão publicada reproduz a direção visual enviada pelo Lovable, convertida para HTML, CSS e JavaScript para funcionar diretamente no GitHub Pages.
 
 ## Estrutura
 
