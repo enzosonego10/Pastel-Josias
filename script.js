@@ -1,44 +1,8 @@
-const menuToggle = document.querySelector('.menu-toggle');
-const mainNav = document.querySelector('.main-nav');
-
-menuToggle?.addEventListener('click', () => {
-  const isOpen = mainNav.classList.toggle('is-open');
-  menuToggle.setAttribute('aria-expanded', String(isOpen));
-  menuToggle.querySelector('.sr-only').textContent = isOpen ? 'Fechar menu' : 'Abrir menu';
-});
-
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && mainNav.classList.contains('is-open')) {
-    mainNav.classList.remove('is-open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.querySelector('.sr-only').textContent = 'Abrir menu';
-    menuToggle.focus();
-  }
-});
-
-document.querySelectorAll('.main-nav a').forEach((link) => {
-  link.addEventListener('click', () => {
-    mainNav.classList.remove('is-open');
-    menuToggle?.setAttribute('aria-expanded', 'false');
-    if (menuToggle) menuToggle.querySelector('.sr-only').textContent = 'Abrir menu';
-  });
-});
-
-const menuTabs = document.querySelectorAll('.menu-tab');
-const menuItems = document.querySelectorAll('.menu-item');
-
-menuTabs.forEach((tab) => {
-  tab.addEventListener('click', () => {
-    const category = tab.dataset.category;
-
-    menuTabs.forEach((item) => {
-      const selected = item === tab;
-      item.classList.toggle('is-active', selected);
-      item.setAttribute('aria-selected', String(selected));
-    });
-
-    menuItems.forEach((item) => {
-      item.hidden = item.dataset.menu !== category;
-    });
-  });
-});
+// Informações editáveis do estabelecimento. Preços atuais permanecem pendentes.
+const CONFIG={phone:'5514981611313',instagram:'https://www.instagram.com/pasteldojosias',address:'R. Conselheiro Dantas, 917 - Vila Rocha, Santa Cruz do Rio Pardo - SP, 18900-058',hours:{week:'17h às 23h30',sunday:{date:'6 de dezembro',time:'[CONFIRMAR]'}},promotions:{1:'Pastelão nº 1',2:'Pastelão nº 2',4:'Cuscuz recheado com costela desfiada e queijo coalho'},products:[{id:'p1',name:'Pastelão nº 1',description:'Carne moída, calabresa, ovo, mussarela, bacon, tomate e azeitona.',image:'assets/pastelao.jpg',alt:'Pastelões servidos em frigideira'},{id:'p2',name:'Pastelão nº 2',description:'Ingredientes [CONFIRMAR].',image:'assets/pastel.jpg',alt:'Pastel cortado'},{id:'cuscuz',name:'Cuscuz recheado',description:'Costela desfiada e queijo coalho.',image:'assets/cuscuz.jpg',alt:'Cuscuz recheado com queijo coalho'},{id:'pastel',name:'Pastéis',description:'Tradicionais, camarão, costela e doces. Consulte sabores disponíveis.',image:'assets/pastel.jpg',alt:'Pastel recheado'},{id:'batata',name:'Porções e outros',description:'Batata frita, lasanha e petiscos assados. Consulte opções.',image:null,alt:''}],jobs:[{title:'Barman',active:false},{title:'Atendente',active:false},{title:'Auxiliar de cozinha',active:false}]};
+const wa=(message)=>`https://wa.me/${CONFIG.phone}?text=${encodeURIComponent(message)}`;
+const day=new Date().getDay(), special=CONFIG.promotions[day];document.querySelector('#daily').textContent=special?`Hoje tem ${special.toLowerCase()}!`:'Já escolheu seu sabor?';
+const promoNames={1:['SEGUNDA','Pastelão nº 1'],2:['TERÇA','Pastelão nº 2'],4:['QUINTA','Cuscuz recheado com costela e queijo coalho']};document.querySelector('#promo-list').innerHTML=Object.values(promoNames).map(([d,n])=>`<article class="promo-card"><span>${d}-FEIRA</span><b>${n}</b></article>`).join('');
+const products=CONFIG.products;function render(){document.querySelector('#products').innerHTML=products.map(p=>`<article class="product-card">${p.image?`<img src="${p.image}" alt="${p.alt}" loading="lazy" width="1536" height="1024">`:`<div class="image-pending">Foto do produto [PENDENTE]</div>`}<div class="copy"><h3>${p.name}</h3><p>${p.description}</p><a class="btn red" href="${wa(`Olá! Gostaria de saber mais sobre ${p.name}.`)}" target="_blank" rel="noreferrer">Consultar pelo WhatsApp ↗</a></div></article>`).join('')}render();
+document.querySelector('#reserve').href=wa(['Olá! Gostaria de consultar disponibilidade para uma reserva de aniversário.','Nome do responsável:','Data desejada:','Quantidade de convidados:','Horário pretendido:','Observações:'].join('\n'));
+const toggle=document.querySelector('.toggle'),nav=document.querySelector('#navlinks');toggle.addEventListener('click',()=>{let open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'Fechar':'Menu'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='Menu'}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='Menu'}});
